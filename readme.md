@@ -7,6 +7,8 @@ This is a fork of [ThornyFFXI/mobdb](https://github.com/ThornyFFXI/mobdb), creat
 - Elemental resistance ranks in each mob's Notes, shown one note per line.
 - `/mobdb query item` to find which mobs drop an item.
 
+> **AI disclosure:** The changes in this fork were written with AI assistance (Anthropic's Claude) at my direction. The original addon is the work of its authors, credited above.
+
 ## License ##
 The addon code is MIT licensed; see `LICENSE`. The files in `data/` are generated from [LandSandBoat](https://github.com/LandSandBoat/server) and are licensed under GPL-3.0-or-later; see `data/COPYING`.
 
