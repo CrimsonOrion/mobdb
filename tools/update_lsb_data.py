@@ -24,6 +24,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN_FILE = ROOT / "tools/lsb_source.json"
+CORRECTIONS_FILE = ROOT / "tools/lsb_corrections.json"
 DAT_TABLE = ROOT / "import_lsb.lua"
 OUTPUT = ROOT / "data"
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
@@ -341,6 +342,8 @@ def compile_zone(zone_id, document, species, ctx, dat_names, stats):
         else:
             stats["no_dat_zone_spawns"] += 1
         by_index[index] = make_record(name, template, spawn, species, ctx)
+        # Retail corrections: fields to overwrite for a mob, by zone id and the name the client shows.
+        by_index[index].update(ctx.get("corrections", {}).get(str(zone_id), {}).get(by_index[index]["Name"], {}))
 
     for record in by_index.values():
         for item_id, rate in record["_loot"]:
@@ -421,6 +424,7 @@ def generate(source, pin, output, ffxi, prune):
         "drop_index": {},
         "unknown_items": set(),
         "mismatches": [],
+        "corrections": json.loads(CORRECTIONS_FILE.read_text(encoding="utf-8")) if CORRECTIONS_FILE.exists() else {},
     }
     dat_paths = load_dat_paths() if ffxi else {}
     stats = {"missing_dat_entry": 0, "name_mismatch": 0, "no_dat_zone_spawns": 0, "shared_template": 0}
