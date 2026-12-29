@@ -1,5 +1,8 @@
 {
   "_comment": "Retail corrections applied to the LSB data: zone id -> mob name -> fields to overwrite.",
+  "54": {
+    "Arrapago Apkallu": { "Aggro": true }
+  },
   "262": {
     "Perfidious Crab": { "Aggro": false },
     "Bellicose Tarichuk": { "Aggro": true }
