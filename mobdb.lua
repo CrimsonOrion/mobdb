@@ -1,6 +1,6 @@
 addon.name      = 'mobdb'
 addon.author    = 'Thorny';
-addon.version   = '1.27';
+addon.version   = '1.28';
 addon.desc      = 'Displays various information about monsters.';
 addon.link      = 'https://ashitaxi.com/';
 
@@ -110,7 +110,33 @@ ashita.events.register('command', 'command_cb', function (e)
 end);
 
 
+-- Game state flags in FFXiMain.dll (the same signatures other addons use): the event system (a cutscene
+-- or NPC conversation is running) and the game interface being hidden (by the player, or by addons such
+-- as Balloon during cutscenes). 0 if the signature wasn't found.
+local pEventSystem = ashita.memory.find('FFXiMain.dll', 0, 'A0????????84C0741AA1????????85C0741166A1????????663B05????????0F94C0C3', 0, 0);
+local pInterfaceHidden = ashita.memory.find('FFXiMain.dll', 0, '8B4424046A016A0050B9????????E8????????F6D81BC040C3', 0, 0);
+
+local function InEvent()
+    if (pEventSystem == 0) then
+        return false;
+    end
+    local ptr = ashita.memory.read_uint32(pEventSystem + 1);
+    return (ptr ~= 0) and (ashita.memory.read_uint8(ptr) == 1);
+end
+
+local function InterfaceHidden()
+    if (pInterfaceHidden == 0) then
+        return false;
+    end
+    local ptr = ashita.memory.read_uint32(pInterfaceHidden + 10);
+    return (ptr ~= 0) and (ashita.memory.read_uint8(ptr + 0xB4) == 1);
+end
+
 ashita.events.register('d3d_present', 'mobdb_main_render', function()
+    if InEvent() or InterfaceHidden() then
+        return;
+    end
+
     if (gSettings.DetailView) then
         gDetails:Render();
     else
