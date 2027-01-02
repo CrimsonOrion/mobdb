@@ -79,30 +79,32 @@ def load_species(source):
     return species
 
 
-def load_sql_rows(path, columns):
-    """Yield tuples of the first `columns` values from each INSERT row."""
-    value = r"(?:'(?:[^'\\]|\\.|'')*'|[^,()]+)"
-    row = re.compile(r"INSERT INTO `\w+` VALUES \(\s*(" + value + r"(?:\s*,\s*" + value + r")*)\s*\)")
-    for line in path.read_text(encoding="utf-8").splitlines():
-        match = row.match(line)
-        if not match:
-            continue
-        fields = re.findall(value, match.group(1))
-        yield tuple(f.strip().strip("'") for f in fields[:columns])
+def load_ids(path):
+    """Map entry name -> id for items.yaml or spells.yaml, where entries sit at two spaces with an `id:` below.
+    Scanned by line because parsing all of items.yaml takes minutes without PyYAML's C loader."""
+    ids, name = {}, None
+    with path.open(encoding="utf-8") as lines:
+        for line in lines:
+            if entry := re.match(r"  (\w+):\s*(?:#.*)?$", line):
+                name = entry.group(1)
+            elif name and (entry := re.match(r"    id:\s*(\d+)\s*(?:#.*)?$", line)):
+                ids[name] = int(entry.group(1))
+                name = None
+    if not ids:
+        sys.exit(f"No entries found in {path}; LandSandBoat may have changed its layout again.")
+    return ids
 
 
-def load_item_ids(source):
-    items = {}
-    for item_id, _subid, name in load_sql_rows(source / "sql/item_basic.sql", 3):
-        items.setdefault(name, int(item_id))
-    return items
-
-
-def load_spell_lists(source):
-    lists = {}
-    for _name, list_id, spell_id, min_level, max_level in load_sql_rows(source / "sql/mob_spell_lists.sql", 5):
-        lists.setdefault(int(list_id), []).append((int(spell_id), int(min_level), int(max_level)))
-    return lists
+def resolve_spells(spells, spell_ids, unknown):
+    """Return (spell id, min level, max level) for a list of names or a map of name -> level limits."""
+    resolved = []
+    for name in spells or []:
+        limits = (spells[name] if isinstance(spells, dict) else None) or {}
+        if name in spell_ids:
+            resolved.append((spell_ids[name], limits.get("min_level", 0), limits.get("max_level", 255)))
+        else:
+            unknown.add(name)
+    return resolved
 
 
 def load_dat_paths():
@@ -165,7 +167,7 @@ def collect_drops(entries, items, rates, unknown):
         else:
             continue
         for name in candidates:
-            if name == "nothing":
+            if name in ("nothing", "none"):
                 continue
             item_id = items.get(name)
             if item_id is None:
@@ -251,7 +253,9 @@ def make_record(name, template, spawn, species, ctx):
         ranks[target] = resists.get("rank_element", {}).get(source_key, 0) + mods.get(source_key + "_res_rank", 0)
 
     spells = []
-    for spell_id, min_level, max_level in ctx["spell_lists"].get(template.get("spell_list_id", 0), []):
+    # A template names a shared spell list or has its own spells, never both.
+    spell_source = template.get("spells") or ctx["spell_lists"].get(template.get("spell_list"), {}).get("spells")
+    for spell_id, min_level, max_level in resolve_spells(spell_source, ctx["spell_ids"], ctx["unknown_spells"]):
         in_range = level == [0, 0] or (level[0] <= max_level and level[1] >= min_level)
         if in_range and spell_id not in spells:
             spells.append(spell_id)
@@ -265,7 +269,7 @@ def make_record(name, template, spawn, species, ctx):
     return {
         "Name": name,
         "Notorious": "notorious" in (template.get("type") or []),
-        "Aggro": bool(behaviors.get("aggressive", False)),
+        "Aggro": bool(behaviors.get("aggressive") or attributes.get("mob_mods", {}).get("always_aggro")),
         "Link": bool(behaviors.get("links", False)),
         # MobDB uses this one flag for true sight and true sound: Sneak and Invisible do not work on the mob.
         "TrueSight": true_detection and bool(detection & {"sight", "hearing"}),
@@ -406,8 +410,7 @@ def fetch_source(pin, destination):
             relative = PurePosixPath(*PurePosixPath(entry.filename).parts[1:])
             if entry.is_dir() or ".." in relative.parts:
                 continue
-            wanted = str(relative).startswith("data/") or str(relative) in ("sql/item_basic.sql", "sql/mob_spell_lists.sql")
-            if wanted:
+            if str(relative).startswith("data/"):
                 target = destination.joinpath(*relative.parts)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(archive.read(entry))
@@ -419,11 +422,13 @@ def generate(source, pin, output, ffxi, prune):
     ctx = {
         "jobs": read_yaml(source / "data/enums/job.yaml")["values"],
         "detects": read_yaml(source / "data/enums/detects.yaml")["values"],
-        "items": load_item_ids(source),
-        "spell_lists": load_spell_lists(source),
+        "items": load_ids(source / "data/items.yaml"),
+        "spell_ids": load_ids(source / "data/spells.yaml"),
+        "spell_lists": read_yaml(source / "data/mob_spell_lists.yaml")["mob_spell_lists"],
         "drop_rates": read_yaml(source / "data/enums/drop_rate.yaml")["values"],
         "drop_index": {},
         "unknown_items": set(),
+        "unknown_spells": set(),
         "mismatches": [],
         "corrections": json.loads(CORRECTIONS_FILE.read_text(encoding="utf-8")) if CORRECTIONS_FILE.exists() else {},
     }
@@ -459,8 +464,10 @@ def generate(source, pin, output, ffxi, prune):
           f"spawns with no DAT entry (LSB name used): {stats['missing_dat_entry']}; "
           f"spawns in zones without a DAT (LSB name used): {stats['no_dat_zone_spawns']}")
     if ctx["unknown_items"]:
-        print(f"Drop items not found in item_basic.sql ({len(ctx['unknown_items'])}): "
+        print(f"Drop items not found in items.yaml ({len(ctx['unknown_items'])}): "
               + ", ".join(sorted(ctx["unknown_items"])[:20]) + (" ..." if len(ctx["unknown_items"]) > 20 else ""))
+    if ctx["unknown_spells"]:
+        print(f"Spells not found in spells.yaml: {', '.join(sorted(ctx['unknown_spells']))}")
     if stale:
         print(f"{'Removed' if prune else 'Left untouched (no LSB spawns; use --prune to remove)'}: {', '.join(stale)}")
     report = ROOT / "tools/last_generation_report.txt"
