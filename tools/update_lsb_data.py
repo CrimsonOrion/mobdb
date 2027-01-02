@@ -267,7 +267,8 @@ def make_record(name, template, spawn, species, ctx):
         "Notorious": "notorious" in (template.get("type") or []),
         "Aggro": bool(behaviors.get("aggressive", False)),
         "Link": bool(behaviors.get("links", False)),
-        "TrueSight": "sight" in detection and true_detection,
+        # MobDB uses this one flag for true sight and true sound: Sneak and Invisible do not work on the mob.
+        "TrueSight": true_detection and bool(detection & {"sight", "hearing"}),
         "Job": ctx["jobs"].get(jobs[0], 0),
         # LSB lists most mobs as main/sub of the same job; only a distinct sub job is worth showing.
         "SubJob": ctx["jobs"].get(jobs[1], 0) if len(jobs) > 1 and jobs[1] != jobs[0] else 0,
