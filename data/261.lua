@@ -1,6 +1,6 @@
 --Zone: Ceizak Battlegrounds
 --Zone ID: 261
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Appetent Umbril'] = { Name='Appetent Umbril', Notorious=false, Aggro=true, Link=false, TrueSight=false, Job=4, SubJob=0, MinLevel=100, MaxLevel=101, Immunities=0, Respawn=300, Sight=true, Sound=false, Blood=false, Magic=true, JA=false, Scent=false, Drops={}, Spells={}, Modifiers={Slashing=0.5, Piercing=0.5, H2H=1, Impact=0.75, Fire=0.875, Ice=0.875, Wind=0.875, Earth=0.875, Lightning=0.875, Water=0.875, Light=0.875, Dark=0.875}, Notes={'Resist rank -3 (-5% m.eva): Light', 'Resist rank -2 (-4% m.eva): Fire', 'Resist rank +4 (+13% m.eva): Ice Wind Lightning Water', 'Resist rank +11 (+135% m.eva): Dark'} },

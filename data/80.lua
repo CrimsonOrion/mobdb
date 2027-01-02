@@ -1,6 +1,6 @@
 --Zone: Southern San d'Oria [S]
 --Zone ID: 80
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Abenzio'] = { Name='Abenzio', Notorious=false, Aggro=false, Link=false, TrueSight=false, Job=0, SubJob=0, MinLevel=1, MaxLevel=1, Immunities=0, Respawn=0, Sight=false, Sound=true, Blood=false, Magic=false, JA=false, Scent=false, Drops={}, Spells={}, Modifiers={Slashing=1, Piercing=1, H2H=1, Impact=1, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -2 (-4% m.eva): Fire Dark'} },

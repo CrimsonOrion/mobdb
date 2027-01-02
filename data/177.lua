@@ -1,6 +1,6 @@
 --Zone: Ve'Lugannon Palace
 --Zone ID: 177
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Air Elemental'] = { Name='Air Elemental', Notorious=false, Aggro=true, Link=false, TrueSight=false, Job=4, SubJob=5, MinLevel=79, MaxLevel=80, Immunities=658, Respawn=300, Sight=false, Sound=false, Blood=false, Magic=true, JA=false, Scent=false, Drops={4106}, Spells={53,59,102,157,186,208,216}, Modifiers={Slashing=0.25, Piercing=0.25, H2H=0.25, Impact=0.25, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -3 (-5% m.eva): Ice', 'Resist rank +11 (+135% m.eva): Wind Earth'} },

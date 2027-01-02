@@ -1,6 +1,6 @@
 --Zone: Phomiuna Aqueducts
 --Zone ID: 27
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Addled Tumor'] = { Name='Addled Tumor', Notorious=false, Aggro=true, Link=false, TrueSight=false, Job=0, SubJob=0, MinLevel=36, MaxLevel=38, Immunities=0, Respawn=720, Sight=false, Sound=true, Blood=true, Magic=false, JA=false, Scent=false, Drops={849}, Spells={}, Modifiers={Slashing=1, Piercing=1, H2H=1, Impact=1, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -2 (-4% m.eva): Fire Light', 'Resist rank +2 (+5% m.eva): Water', 'Resist rank +3 (+9% m.eva): Ice', 'Resist rank +8 (+114% m.eva): Dark'} },

@@ -1,6 +1,6 @@
 --Zone: Qulun Dome
 --Zone ID: 148
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Adaman Quadav'] = { Name='Adaman Quadav', Notorious=true, Aggro=true, Link=true, TrueSight=true, Job=8, SubJob=1, MinLevel=72, MaxLevel=74, Immunities=0, Respawn=1200, Sight=false, Sound=true, Blood=false, Magic=false, JA=false, Scent=true, Drops={1433,748}, Spells={150,165,221,231,242,245,247,252,258,259,266,267,268,269,270,271,272,275}, Modifiers={Slashing=1, Piercing=1, H2H=1, Impact=1, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -2 (-4% m.eva): Ice Wind Earth Light Dark', 'Resist rank -1 (-2% m.eva): Lightning', 'Resist rank +2 (+5% m.eva): Fire Water'} },

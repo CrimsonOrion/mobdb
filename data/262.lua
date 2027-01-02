@@ -1,6 +1,6 @@
 --Zone: Foret de Hennetiel
 --Zone ID: 262
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Aberrant Uragnite'] = { Name='Aberrant Uragnite', Notorious=true, Aggro=true, Link=true, TrueSight=true, Job=4, SubJob=5, MinLevel=0, MaxLevel=0, Immunities=0, Respawn=0, Sight=false, Sound=true, Blood=false, Magic=false, JA=false, Scent=false, Drops={}, Spells={}, Modifiers={Slashing=0.875, Piercing=0.875, H2H=1, Impact=0.875, Fire=0.875, Ice=0.875, Wind=0.875, Earth=0.875, Lightning=0.875, Water=0.875, Light=0.875, Dark=0.875}, Notes={'Resist rank -2 (-4% m.eva): Lightning Light', 'Resist rank -1 (-2% m.eva): Fire Wind Earth', 'Resist rank +1 (+2% m.eva): Ice', 'Resist rank +3 (+9% m.eva): Dark', 'Resist rank +6 (+35% m.eva): Water', 'Level not in LSB data (set by script)'} },

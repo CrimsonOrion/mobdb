@@ -1,6 +1,6 @@
 --Zone: Mamool Ja Training Grounds
 --Zone ID: 66
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Bluethunder Kaqool Ja'] = { Name='Bluethunder Kaqool Ja', Notorious=false, Aggro=true, Link=true, TrueSight=false, Job=16, SubJob=0, MinLevel=75, MaxLevel=75, Immunities=0, Respawn=0, Sight=true, Sound=false, Blood=false, Magic=false, JA=false, Scent=false, Drops={}, Spells={517,519,521,524,539,542,545,547,548,549,565,569,572,573,576,579,587,595,596,597,598,603,604,606,610,621,631}, Modifiers={Slashing=1, Piercing=1, H2H=1, Impact=1, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -2 (-4% m.eva): Ice', 'Resist rank -1 (-2% m.eva): Lightning Dark', 'Resist rank +2 (+5% m.eva): Wind'} },

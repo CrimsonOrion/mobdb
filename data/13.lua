@@ -1,6 +1,6 @@
 --Zone: Mine Shaft #2716
 --Zone ID: 13
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Awoken Ariri Samariri'] = { Name='Awoken Ariri Samariri', Notorious=true, Aggro=false, Link=true, TrueSight=true, Job=4, SubJob=0, MinLevel=139, MaxLevel=139, Immunities=0, Respawn=0, Sight=false, Sound=true, Blood=false, Magic=false, JA=false, Scent=false, Drops={}, Spells={}, Modifiers={Slashing=1, Piercing=1, H2H=1, Impact=1, Fire=0.75, Ice=0.75, Wind=0.75, Earth=0.75, Lightning=0.75, Water=0.75, Light=0.75, Dark=0.75}, Notes={'Resist rank -1 (-2% m.eva): Lightning', 'Resist rank +1 (+2% m.eva): Earth', 'Resist rank +2 (+5% m.eva): Fire Ice Wind Dark', 'Resist rank +6 (+35% m.eva): Light', 'Resist rank +8 (+114% m.eva): Water'} },

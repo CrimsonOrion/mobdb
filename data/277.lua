@@ -1,6 +1,6 @@
 --Zone: Ra'Kaznar Turris
 --Zone ID: 277
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['August'] = { Name='August', Notorious=false, Aggro=true, Link=true, TrueSight=true, Job=7, SubJob=1, MinLevel=0, MaxLevel=0, Immunities=0, Respawn=0, Sight=true, Sound=false, Blood=false, Magic=false, JA=false, Scent=false, Drops={}, Spells={1,2,3,4,21,22,97,112}, Modifiers={Slashing=1, Piercing=1, H2H=1, Impact=1, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Level not in LSB data (set by script)'} },

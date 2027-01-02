@@ -1,6 +1,6 @@
 --Zone: Maquette Abdhaljs-LegionA
 --Zone ID: 183
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Auspicious Entity'] = { Name='Auspicious Entity', Notorious=true, Aggro=true, Link=false, TrueSight=false, Job=8, SubJob=0, MinLevel=99, MaxLevel=99, Immunities=0, Respawn=0, Sight=false, Sound=false, Blood=false, Magic=true, JA=false, Scent=false, Drops={}, Spells={146,151,166,221,231,242,245,247,252,258,259,266,267,268,269,270,271,272,275}, Modifiers={Slashing=0.25, Piercing=0.25, H2H=0.25, Impact=0.25, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -3 (-5% m.eva): Light', 'Resist rank +11 (+135% m.eva): Dark'} },

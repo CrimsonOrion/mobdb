@@ -1,6 +1,6 @@
 --Zone: Dynamis - Valkurm
 --Zone ID: 39
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Adamantking Effigy'] = { Name='Adamantking Effigy', Notorious=false, Aggro=true, Link=true, TrueSight=false, Job=0, SubJob=0, MinLevel=70, MaxLevel=80, Immunities=6801, Respawn=0, Sight=true, Sound=false, Blood=false, Magic=false, JA=false, Scent=false, Drops={4248,749,748,1455}, Spells={}, Modifiers={Slashing=0.8125, Piercing=0.75, H2H=1, Impact=0.875, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -2 (-4% m.eva): Lightning', 'Resist rank -1 (-2% m.eva): Ice Wind Earth Light Dark', 'Resist rank +1 (+2% m.eva): Fire Water'} },

@@ -1,6 +1,6 @@
 --Zone: The Celestial Nexus
 --Zone ID: 181
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Ark Angel EV'] = { Name='Ark Angel EV', Notorious=false, Aggro=true, Link=true, TrueSight=true, Job=7, SubJob=3, MinLevel=139, MaxLevel=139, Immunities=0, Respawn=0, Sight=true, Sound=false, Blood=false, Magic=false, JA=false, Scent=false, Drops={}, Spells={4,14,15,16,17,18,21,25,31,34,46,51,53,54,108,112}, Modifiers={Slashing=1, Piercing=1, H2H=1, Impact=1, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={} },

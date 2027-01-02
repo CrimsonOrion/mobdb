@@ -1,6 +1,6 @@
 --Zone: Kamihr Drifts
 --Zone ID: 267
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Ashen Tiger'] = { Name='Ashen Tiger', Notorious=false, Aggro=false, Link=true, TrueSight=false, Job=0, SubJob=0, MinLevel=111, MaxLevel=113, Immunities=0, Respawn=960, Sight=true, Sound=false, Blood=false, Magic=false, JA=false, Scent=true, Drops={}, Spells={}, Modifiers={Slashing=1, Piercing=1, H2H=1, Impact=1, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -3 (-5% m.eva): Fire Lightning', 'Resist rank -2 (-4% m.eva): Water'} },

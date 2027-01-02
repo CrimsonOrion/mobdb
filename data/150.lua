@@ -1,6 +1,6 @@
 --Zone: Monastic Cavern
 --Zone ID: 150
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Bugaboo'] = { Name='Bugaboo', Notorious=true, Aggro=true, Link=false, TrueSight=false, Job=1, SubJob=4, MinLevel=63, MaxLevel=63, Immunities=0, Respawn=0, Sight=false, Sound=true, Blood=true, Magic=false, JA=false, Scent=false, Drops={}, Spells={146,156,191,195,206,210,216,221,225,231,245,247,250,252,253,254,258,259,274}, Modifiers={Slashing=0.75, Piercing=0.75, H2H=0.5, Impact=0.5, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -3 (-5% m.eva): Fire Light', 'Resist rank -2 (-4% m.eva): Wind Lightning Water', 'Resist rank +4 (+13% m.eva): Ice Dark'} },

@@ -1,6 +1,6 @@
 --Zone: Cloister of Storms
 --Zone ID: 202
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Lightning Gremlin'] = { Name='Lightning Gremlin', Notorious=true, Aggro=true, Link=true, TrueSight=false, Job=0, SubJob=0, MinLevel=62, MaxLevel=62, Immunities=0, Respawn=0, Sight=false, Sound=true, Blood=false, Magic=true, JA=false, Scent=false, Drops={}, Spells={}, Modifiers={Slashing=1, Piercing=1, H2H=1, Impact=1, Fire=0.875, Ice=0.875, Wind=0.875, Earth=0.875, Lightning=0.875, Water=0.875, Light=0.875, Dark=0.875}, Notes={'Resist rank -3 (-5% m.eva): Fire Light', 'Resist rank -2 (-4% m.eva): Wind Earth Lightning Water'} },

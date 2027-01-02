@@ -1,6 +1,6 @@
 --Zone: Valley of Sorrows
 --Zone ID: 128
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Adamantoise'] = { Name='Adamantoise', Notorious=true, Aggro=true, Link=false, TrueSight=false, Job=7, SubJob=0, MinLevel=70, MaxLevel=70, Immunities=0, Respawn=0, Sight=false, Sound=true, Blood=false, Magic=false, JA=false, Scent=false, Drops={646,12361,13794,3344}, Spells={}, Modifiers={Slashing=1, Piercing=1, H2H=1, Impact=1, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -2 (-4% m.eva): Ice', 'Resist rank +4 (+13% m.eva): Fire Wind Light Dark', 'Resist rank +11 (+135% m.eva): Earth Lightning Water'} },

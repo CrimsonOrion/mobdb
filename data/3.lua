@@ -1,6 +1,6 @@
 --Zone: Manaclipper
 --Zone ID: 3
---Generated from LandSandBoat/server @ c95bb99cc0ee8658cc6940fa73819027e8728cb8 (GPL-3.0-or-later data)
+--Generated from LandSandBoat/server @ 85959e5055373153a6ab436b5d9605e993e39b78 (GPL-3.0-or-later data)
 return {
     Names = {
         ['Clot'] = { Name='Clot', Notorious=false, Aggro=true, Link=false, TrueSight=false, Job=0, SubJob=0, MinLevel=31, MaxLevel=37, Immunities=0, Respawn=0, Sight=false, Sound=true, Blood=false, Magic=false, JA=false, Scent=true, Drops={1633}, Spells={}, Modifiers={Slashing=0.5, Piercing=0.5, H2H=0.25, Impact=0.25, Fire=1, Ice=1, Wind=1, Earth=1, Lightning=1, Water=1, Light=1, Dark=1}, Notes={'Resist rank -2 (-4% m.eva): Wind', 'Resist rank -1 (-2% m.eva): Fire Ice Earth Lightning Water', 'Resist rank +1 (+2% m.eva): Light Dark'} },
