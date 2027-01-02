@@ -194,6 +194,29 @@ local function PrintDebugFlags()
     end
 end
 
+-- Shows item names sorted, either comma-separated or one per line.
+local function PrintItems(items, split)
+    if (not items) or (not items[1]) then
+        return;
+    end
+
+    local names = T{};
+    for _,id in ipairs(items) do
+        local item = resMgr:GetItemById(id);
+        names:append(item and item.Name[1] or string.format('Item %u', id));
+    end
+    table.sort(names);
+
+    if split then
+        gTokenState:ProcessSameLines();
+        for _,name in ipairs(names) do
+            imgui.Text(name);
+        end
+    else
+        gTokenState:DrawText(table.concat(names, ','));
+    end
+end
+
 return {
     ['$name'] = function(mob, resource)
         if resource and resource.Name then
@@ -595,38 +618,16 @@ return {
         end
     end,
     ['$drops'] = function(mob, resource)
-        if not resource then
-            return;
-        end
-
-        local drops = (resource.Drops) and (resource.Drops[1]);
-        if drops then
-            local dropNames = T{};
-            for _,item in ipairs(resource.Drops) do
-                dropNames:append(resMgr:GetItemById(item).Name[1]);
-            end
-            table.sort(dropNames);
-            local dropText = table.concat(dropNames, ',');
-            gTokenState:DrawText(dropText);
-        end
+        PrintItems(resource and resource.Drops, false);
     end,
     ['$dropssplit'] = function(mob, resource)
-        if not resource then
-            return;
-        end
-
-        local drops = (resource.Drops) and (resource.Drops[1]);
-        if drops then
-            local dropNames = T{};
-            for _,item in ipairs(resource.Drops) do
-                dropNames:append(resMgr:GetItemById(item).Name[1]);
-            end
-            table.sort(dropNames);
-            gTokenState:ProcessSameLines();
-            for _,drop in ipairs(dropNames) do
-                imgui.Text(drop);
-            end
-        end
+        PrintItems(resource and resource.Drops, true);
+    end,
+    ['$steals'] = function(mob, resource)
+        PrintItems(resource and resource.Steals, false);
+    end,
+    ['$stealssplit'] = function(mob, resource)
+        PrintItems(resource and resource.Steals, true);
     end,
     ['$notes'] = function(mob, resource)
         if resource then

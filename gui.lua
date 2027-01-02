@@ -51,6 +51,8 @@ local TokenHelpData = {
     { Token='$direction', Explanation='Show the cardinal direction in which the target resides.' },
     { Token='$drops', Explanation='Show target drops as a comma-seperated line.' },
     { Token='$dropssplit', Explanation='Show target drops with each drop on a new line.' },
+    { Token='$steals', Explanation='Show items that can be stolen from target as a comma-separated line.' },
+    { Token='$stealssplit', Explanation='Show items that can be stolen from target with each item on a new line.' },
     { Token='$notes', Explanation='Any notes saved on the target in the database.  Multiple notes always take a new line.' }
 };
 
