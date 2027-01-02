@@ -25,6 +25,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 PIN_FILE = ROOT / "tools/lsb_source.json"
 CORRECTIONS_FILE = ROOT / "tools/lsb_corrections.json"
+SHIFTS_FILE = ROOT / "tools/lsb_id_shifts.json"
 DAT_TABLE = ROOT / "import_lsb.lua"
 OUTPUT = ROOT / "data"
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
@@ -318,24 +319,53 @@ def render_record(r):
             f"Spells={{{','.join(map(str, r['Spells']))}}}, Modifiers={{{modifiers}}}, Notes={{{notes}}} }}")
 
 
+def template_title(template_name, template):
+    return template.get("display_name", template_name).replace("_", " ")
+
+
+def same_mob(lsb_name, dat_name, jobs):
+    """LSB template names often carry a variant suffix (Ghoul_blm, Chigoe_past); the DAT name is what the client shows.
+    The DAT can also have a prefix LSB leaves out (Eschan Il'aern for Ilaern_war)."""
+    if normalize(lsb_name).startswith(normalize(dat_name)):
+        return True
+    base, _, suffix = lsb_name.rpartition(" ")
+    return bool(base) and suffix.lower() in jobs and normalize(dat_name).endswith(normalize(base))
+
+
+def shift_spawns(spawns, templates, starts, dat_names, jobs):
+    """Move LSB spawns past client mobs LSB doesn't list, if that makes more names match the client."""
+    def matches(candidate):
+        return sum(1 for entity_id, spawn in candidate.items() if spawn.get("template")
+                   and same_mob(template_title(spawn["template"], templates[spawn["template"]]),
+                                dat_names.get(entity_id & 0xFFF, "?"), jobs))
+    shifted = {entity_id + sum((entity_id & 0xFFF) >= start for start in starts): spawn
+               for entity_id, spawn in spawns.items()}
+    return shifted if matches(shifted) > matches(spawns) else spawns
+
+
 def compile_zone(zone_id, document, species, ctx, dat_names, stats):
     templates = document.get("templates", {})
-    template_keys = [normalize(t.get("display_name", key).replace("_", " ")) for key, t in templates.items()]
+    template_keys = [normalize(template_title(key, t)) for key, t in templates.items()]
+    spawns = {int(entity_id): spawn for entity_id, spawn in (document.get("spawns") or {}).items()}
+    starts = ctx["id_shifts"].get(str(zone_id))
+    if starts and dat_names is not None:
+        shifted = shift_spawns(spawns, templates, starts, dat_names, ctx["jobs"])
+        stats["shifted_zones" if shifted is not spawns else "unused_shifts"].append(zone_id)
+        spawns = shifted
     by_index = {}
-    for entity_id, spawn in sorted((document.get("spawns") or {}).items()):
+    for entity_id, spawn in sorted(spawns.items()):
         template_name = spawn.get("template")
         if not template_name:
             continue
         template = templates[template_name]
-        lsb_name = template.get("display_name", template_name).replace("_", " ")
-        index = int(entity_id) & 0xFFF
+        lsb_name = template_title(template_name, template)
+        index = entity_id & 0xFFF
         name = lsb_name
         if dat_names is not None:
             dat_name = dat_names.get(index)
             if dat_name is None:
                 stats["missing_dat_entry"] += 1
-            # LSB template names often carry a variant suffix (Ghoul_blm, Chigoe_past); the DAT name is what the client shows.
-            elif normalize(lsb_name).startswith(normalize(dat_name)):
+            elif same_mob(lsb_name, dat_name, ctx["jobs"]):
                 name = dat_name
             # A shared template (Indoor_aern_war for Eo'aern) is fine; but if another template in this zone
             # is named for the DAT mob, LSB placed this template on the wrong entity, so skip it.
@@ -433,9 +463,11 @@ def generate(source, pin, output, ffxi, prune):
         "unknown_spells": set(),
         "mismatches": [],
         "corrections": json.loads(CORRECTIONS_FILE.read_text(encoding="utf-8")) if CORRECTIONS_FILE.exists() else {},
+        "id_shifts": json.loads(SHIFTS_FILE.read_text(encoding="utf-8")) if SHIFTS_FILE.exists() else {},
     }
     dat_paths = load_dat_paths() if ffxi else {}
-    stats = {"missing_dat_entry": 0, "name_mismatch": 0, "no_dat_zone_spawns": 0, "shared_template": 0}
+    stats = {"missing_dat_entry": 0, "name_mismatch": 0, "no_dat_zone_spawns": 0, "shared_template": 0,
+             "shifted_zones": [], "unused_shifts": []}
     files, spawn_count = {}, 0
     for enum_name, zone_id in sorted(zones.items(), key=lambda entry: entry[1]):
         mobs = source / "data/zones" / enum_name / "mobs.yaml"
@@ -465,6 +497,10 @@ def generate(source, pin, output, ffxi, prune):
           f"skipped as placed on the wrong entity: {stats['name_mismatch']}; "
           f"spawns with no DAT entry (LSB name used): {stats['missing_dat_entry']}; "
           f"spawns in zones without a DAT (LSB name used): {stats['no_dat_zone_spawns']}")
+    for key, label in (("shifted_zones", "Zones with LSB ids shifted to match the client"),
+                       ("unused_shifts", "Id shifts no longer needed (remove from lsb_id_shifts.json)")):
+        if stats[key]:
+            print(f"{label}: {', '.join(map(str, stats[key]))}")
     if ctx["unknown_items"]:
         print(f"Drop items not found in items.yaml ({len(ctx['unknown_items'])}): "
               + ", ".join(sorted(ctx["unknown_items"])[:20]) + (" ..." if len(ctx["unknown_items"]) > 20 else ""))

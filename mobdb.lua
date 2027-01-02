@@ -1,6 +1,6 @@
 addon.name      = 'mobdb'
 addon.author    = 'Thorny, CrimsonOrion';
-addon.version   = '1.34';
+addon.version   = '1.35';
 addon.desc      = 'Displays various information about monsters.';
 addon.link      = 'https://github.com/CrimsonOrion/mobdb';
 

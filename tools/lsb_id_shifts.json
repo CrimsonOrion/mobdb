@@ -1,0 +1,10 @@
+{
+  "_comment": "Zones where the client has mobs LSB doesn't list: zone id -> first LSB index after each extra mob. LSB indexes from there on are one further behind. A zone's entry is ignored once it no longer makes more names match.",
+  "260": [40],
+  "261": [73],
+  "262": [58, 205],
+  "263": [167, 218],
+  "265": [375, 442],
+  "266": [38, 137],
+  "267": [22, 137]
+}

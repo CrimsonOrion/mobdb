@@ -48,6 +48,7 @@ python tools/update_lsb_data.py
 - Elemental resistance ranks, which affect how often spells land rather than their damage, are written to each mob's Notes. Add `$notes` to your layout to see them.
 - Retail corrections from `tools/lsb_corrections.json` are applied every time the data is generated.
 - Use LSB data from around the same time as your client. Game updates can shift mob ids, and mismatched spawns are skipped.
+- `tools/lsb_id_shifts.json` lists zones where LSB's mob ids are behind the client's, so they can be lined up. Each entry is only used while it helps.
 - Zones LSB has no spawns for keep their existing files unless you pass `--prune`. `tools/last_generation_report.txt` lists spawns skipped because LSB placed them on a different entity than the client shows.
 
 ## Generating Data For Your Custom Server ##
