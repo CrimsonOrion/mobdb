@@ -1,0 +1,57 @@
+name: Wrong or missing mob info
+description: MobDB shows something incorrect about a mob, or shows nothing at all.
+title: "[Mob] "
+body:
+  - type: input
+    id: mob
+    attributes:
+      label: Mob name
+      description: As shown in game.
+      placeholder: Perfidious Crab
+    validations:
+      required: true
+  - type: input
+    id: zone
+    attributes:
+      label: Zone
+      placeholder: Foret de Hennetiel
+    validations:
+      required: true
+  - type: dropdown
+    id: server
+    attributes:
+      label: Where do you play?
+      description: MobDB's corrections are for retail. Private servers can differ.
+      options:
+        - Retail
+        - Private server
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What does MobDB show?
+      placeholder: It shows the mob as aggressive.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happens in game?
+      description: Say how you know, such as what you tried. Screenshots and chat logs help, but check them for character names you don't want to share.
+      placeholder: I stood next to it at level 99 for a minute and it never attacked.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MobDB version
+      description: Shown in the title of the /mobdb config window.
+      placeholder: "1.35"
+    validations:
+      required: true
+  - type: input
+    id: index
+    attributes:
+      label: Mob index (optional)
+      description: Helps when mobs with the same name differ. Add $index to your MobDB layout to see it.

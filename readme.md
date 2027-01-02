@@ -37,6 +37,8 @@ MobDB hides itself during cutscenes and while the game interface is hidden.
 ## Accuracy ##
 The mob data comes from [LandSandBoat](https://github.com/LandSandBoat/server), a server emulator, so some of it may differ from retail. Known differences are corrected in `tools/lsb_corrections.json`. Dynamis - Divergence and Odyssey have little or no data.
 
+Found a mob with wrong or missing info? [Report it here](https://github.com/CrimsonOrion/mobdb/issues/new?template=wrong-mob.yml).
+
 ## Regenerating Data From Current LandSandBoat ##
 LandSandBoat now keeps mob data in YAML (data/ecosystems.yaml and data/zones/*/mobs.yaml) instead of the SQL tables the in-game importer reads. `tools/update_lsb_data.py` builds `data/` from that YAML. It needs Python 3.10+ and PyYAML:
 ```
