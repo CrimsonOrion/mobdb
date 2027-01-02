@@ -218,6 +218,19 @@ local function TimeToString(time)
     end
 end
 
+local function PrintItems(header, items)
+    local names = T{};
+    for _,id in ipairs(items) do
+        local item = resMgr:GetItemById(id);
+        names:append(item and item.Name[1] or string.format('Item %u', id));
+    end
+    table.sort(names);
+    imgui.TextColored(details.Header, header);
+    for _,name in ipairs(names) do
+        imgui.Text(name);
+    end
+end
+
 function details:Render()
     local targetMgr = AshitaCore:GetMemoryManager():GetTarget();
     local index = targetMgr:GetTargetIndex(targetMgr:GetIsSubTargetActive());
@@ -348,24 +361,24 @@ function details:Render()
         if (resource) then
             local beganGroup = false;
             local drops = (resource.Drops) and (resource.Drops[1]);
+            local steals = (resource.Steals) and (resource.Steals[1]);
             local spells = (resource.Spells) and (resource.Spells[1]);
 
-            if drops or spells then
+            if drops or steals or spells then
                 imgui.PushStyleVar(ImGuiStyleVar_ItemSpacing, { 8, 0 });
                 imgui.SameLine();
                 imgui.BeginGroup();
             end
             
             if drops then
-                local dropNames = T{};
-                imgui.TextColored(self.Header, 'Drops');
-                for _,item in ipairs(resource.Drops) do
-                    dropNames:append(resMgr:GetItemById(item).Name[1]);
+                PrintItems('Drops', resource.Drops);
+                if steals or spells then
+                    imgui.NewLine();
                 end
-                table.sort(dropNames);
-                for _,dropName in ipairs(dropNames) do
-                    imgui.Text(dropName);
-                end
+            end
+
+            if steals then
+                PrintItems('Steal', resource.Steals);
                 if spells then
                     imgui.NewLine();
                 end
@@ -384,7 +397,7 @@ function details:Render()
                 end
             end
 
-            if drops or spells then
+            if drops or steals or spells then
                 imgui.EndGroup();
                 imgui.PopStyleVar();
             end

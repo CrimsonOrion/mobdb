@@ -287,6 +287,7 @@ def make_record(name, template, spawn, species, ctx):
         "JA": "ability" in detection,
         "Scent": "scent" in detection,
         "Drops": [item_id for item_id, _ in drops],
+        "Steals": steals,
         "Spells": spells,
         "Modifiers": modifiers,
         "Notes": notes,
@@ -313,6 +314,7 @@ def render_record(r):
             f"MinLevel={r['MinLevel']}, MaxLevel={r['MaxLevel']}, Immunities={r['Immunities']}, Respawn={r['Respawn']}, "
             f"Sight={flags('Sight')}, Sound={flags('Sound')}, Blood={flags('Blood')}, Magic={flags('Magic')}, "
             f"JA={flags('JA')}, Scent={flags('Scent')}, Drops={{{','.join(map(str, r['Drops']))}}}, "
+            f"Steals={{{','.join(map(str, r['Steals']))}}}, "
             f"Spells={{{','.join(map(str, r['Spells']))}}}, Modifiers={{{modifiers}}}, Notes={{{notes}}} }}")
 
 
